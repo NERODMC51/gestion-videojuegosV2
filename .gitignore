@@ -1,0 +1,21 @@
+# Dependencias y compilación
+/node_modules
+/dist
+/out-tsc
+/.angular
+/.sass-cache
+
+# Editor / sistema
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+Thumbs.db
+
+# Logs
+npm-debug.log
+yarn-error.log
+
+# Secretos locales (si algún día agregás claves, que vivan acá y no en Git)
+.env
+*.local

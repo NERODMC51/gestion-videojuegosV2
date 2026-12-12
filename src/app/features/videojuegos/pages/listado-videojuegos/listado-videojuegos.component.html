@@ -1,0 +1,69 @@
+<section class="pagina">
+  <header class="cabecera-pagina">
+    <div>
+      <h1>Catálogo de videojuegos</h1>
+      <p>Mostrando {{ filtrados().length }} de {{ estado().datos?.length ?? 0 }} títulos</p>
+    </div>
+    @if (auth.esAdmin()) {
+      <a mat-flat-button routerLink="/videojuegos/nuevo">
+        <mat-icon>add</mat-icon>
+        Agregar videojuego
+      </a>
+    }
+  </header>
+
+  <div class="filtros">
+    <mat-form-field appearance="outline" class="campo-busqueda">
+      <mat-label>Buscar por nombre</mat-label>
+      <mat-icon matPrefix>search</mat-icon>
+      <input matInput [ngModel]="busqueda()" (ngModelChange)="busqueda.set($event)" />
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Género</mat-label>
+      <mat-select [ngModel]="generoElegido()" (ngModelChange)="generoElegido.set($event)">
+        <mat-option value="">Todos</mat-option>
+        @for (genero of generos; track genero) {
+          <mat-option [value]="genero">{{ genero }}</mat-option>
+        }
+      </mat-select>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Plataforma</mat-label>
+      <mat-select [ngModel]="plataformaElegida()" (ngModelChange)="plataformaElegida.set($event)">
+        <mat-option value="">Todas</mat-option>
+        @for (plataforma of plataformas; track plataforma) {
+          <mat-option [value]="plataforma">{{ plataforma }}</mat-option>
+        }
+      </mat-select>
+    </mat-form-field>
+
+    @if (hayFiltros()) {
+      <button mat-button type="button" (click)="limpiarFiltros()">Limpiar filtros</button>
+    }
+  </div>
+
+  @if (estado().cargando) {
+    <app-mensaje-estado tipo="cargando" texto="Cargando videojuegos..." />
+  } @else if (estado().error) {
+    <app-mensaje-estado tipo="error" [texto]="estado().error!" [conReintento]="true" (reintentar)="recargar()" />
+  } @else if (filtrados().length === 0) {
+    <app-mensaje-estado
+      tipo="vacio"
+      [texto]="hayFiltros() ? 'Ningún videojuego coincide con los filtros elegidos.' : 'Todavía no hay videojuegos en el catálogo.'"
+    />
+  } @else {
+    <div class="grilla">
+      @for (videojuego of filtrados(); track videojuego.id) {
+        <app-tarjeta-videojuego
+          [videojuego]="videojuego"
+          [esAdmin]="auth.esAdmin()"
+          (ver)="verDetalle($event)"
+          (editar)="editar($event)"
+          (eliminar)="eliminar($event)"
+        />
+      }
+    </div>
+  }
+</section>

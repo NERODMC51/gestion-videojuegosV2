@@ -1,0 +1,10 @@
+# Configuración de publicación en Netlify.
+# El bloque [[redirects]] hace que /videojuegos/3 funcione al recargar el navegador.
+[build]
+  command = "npm run build"
+  publish = "dist/gestion-videojuegos/browser"
+
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
